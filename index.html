@@ -168,6 +168,7 @@ input.b[aria-invalid="true"] { border-bottom-color: var(--err); background: #fbe
   <div class="go">
     <button class="btn primary" type="submit" id="b_dig">Firmar y revisar</button>
     <button class="btn ghost" type="submit" id="b_pap">Prefiero firmar en papel</button>
+    <button class="btn ghost" type="button" id="print_top">Imprimir contrato</button>
   </div>
   </form>
 
@@ -375,6 +376,8 @@ input.b[aria-invalid="true"] { border-bottom-color: var(--err); background: #fbe
       $('status').textContent = 'Su navegador no permite compartir archivos. Descargue el PDF y adjúntelo en WhatsApp.';
     }
   });
+  function doPrint() { try { window.print(); } catch (e) { $('err').textContent = 'No se pudo abrir la impresión en este navegador.'; } }
+  $('print_top').addEventListener('click', doPrint);
   $('print').addEventListener('click', function () { try { window.print(); } catch (e) { $('status').textContent = 'No se pudo abrir la impresión en este navegador.'; } });
   $('copy').addEventListener('click', function () {
     var done = function () { $('status').textContent = 'Contrato copiado.'; };
