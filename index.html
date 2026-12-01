@@ -39,8 +39,23 @@ input.b[aria-invalid="true"] { border-bottom-color: var(--err); background: #fbe
 .sig h3 { font-family: var(--cond); font-size: 17px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 6px; }
 .sig .line { display: block; margin: 8px 0 3px; }
 .sig .lbl { font-family: var(--cond); font-weight: 600; letter-spacing: .1em; font-size: 14px; text-transform: uppercase; color: var(--soft); }
-.sign { margin-top: 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 36px; text-align: center; font-size: 15px; }
-.sign div { border-top: 2px solid var(--ink); padding-top: 6px; line-height: 1.3; }
+.sign { margin-top: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 36px; text-align: center; font-size: 15px; font-family: var(--body); }
+.sgn { display: grid; align-content: end; gap: 0; }
+.sgn .cap { border-top: 2px solid var(--ink); padding-top: 6px; line-height: 1.3; }
+.sgn .pend { height: 150px; display: flex; align-items: end; justify-content: center; color: #8a8576; font-style: italic; padding-bottom: 6px; }
+#pad { width: 100%; height: 150px; background: #fbf8ee; border: 1px dashed #8a8576; touch-action: none; cursor: crosshair; display: block; }
+#pad.padbad { border-color: var(--err); border-style: solid; }
+.lnk { background: none; border: 0; color: var(--gold-deep); text-decoration: underline; font: inherit; font-size: 14px; cursor: pointer; padding: 4px 0 8px; justify-self: end; }
+.dj { margin-top: 22px; border: 2px solid var(--ink); padding: 18px 18px 14px; background: #fbf8ee; font-family: var(--legal); text-align: left; }
+.dj h3 { font-family: var(--cond); font-size: 22px; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 8px; }
+.dj ol { margin: 0 0 12px; padding-left: 1.3em; }
+.dj li { margin-bottom: 6px; }
+.dj label.ck { display: flex; gap: 10px; align-items: flex-start; font-family: var(--body); font-weight: 600; font-size: 16px; cursor: pointer; }
+.dj input[type=checkbox] { width: 22px; height: 22px; margin: 2px 0 0; accent-color: #111; flex: none; }
+.dj.bad { border-color: var(--err); }
+.go { display: flex; flex-wrap: wrap; gap: 12px; }
+.go .btn { flex: 1 1 240px; }
+.go .ghost:hover { background: var(--ink); color: #fff; }
 .err { color: var(--err); font-weight: 600; font-family: var(--body); font-size: 15px; margin: 12px 0 0; }
 .err:empty { display: none; }
 .btn { font-family: var(--cond); font-weight: 700; font-size: 22px; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; border-radius: 0; padding: 14px 22px; border: 2px solid var(--ink); text-decoration: none; text-align: center; display: inline-block; line-height: 1.1; background: transparent; color: var(--ink); }
@@ -48,7 +63,6 @@ input.b[aria-invalid="true"] { border-bottom-color: var(--err); background: #fbe
 .btn.primary:hover { background: var(--gold); color: var(--ink); }
 .btn.ghost:hover { background: var(--ink); color: #fff; }
 .btn:focus-visible { outline: 3px solid var(--gold-deep); outline-offset: 3px; }
-.go { margin-top: 26px; }
 .result { margin-top: 32px; border: 2px solid var(--ink); border-top-width: 10px; padding: 22px 20px; display: grid; gap: 16px; background: #fff; }
 .result h2 { font-family: var(--cond); font-weight: 700; text-transform: uppercase; font-size: 30px; margin: 0; line-height: 1; }
 .result p { margin: 0; color: var(--soft); }
@@ -60,7 +74,9 @@ input.b[aria-invalid="true"] { border-bottom-color: var(--err); background: #fbe
 @media (max-width: 560px) { .sigs, .sign { grid-template-columns: 1fr; } .contract { text-align: left; } .w24, .w16 { width: 100%; } }
 @media print {
   html, body { background: #fff; }
-  .top, .intro, .go, .result, .foot, .err { display: none !important; }
+  .top, .intro, .go, .result, .foot, .err, .lnk { display: none !important; }
+  #pad { border: 0; border-bottom: 1px solid #000; background: transparent; }
+  .dj { border: 1px solid #000; background: transparent; }
   .wrap { padding: 0; max-width: none; }
   .contract { border: 0; padding: 0; font-size: 11.5pt; line-height: 1.5; }
   input.b { background: transparent; color: #000; border-bottom: 1px solid #000; font-size: 11.5pt; }
@@ -130,22 +146,39 @@ input.b[aria-invalid="true"] { border-bottom-color: var(--err); background: #fbe
 
     <p style="margin-top:26px">Bajo tales condiciones se realiza el presente contrato privado en que las partes en prueba de su conformidad y aceptación, firman a puño y letra como acostumbran hacerlo en el lugar y fecha detallados:</p>
 
+    <div class="dj" id="dj">
+      <h3>Declaración jurada</h3>
+      <p style="margin:0 0 8px">Yo, <b id="dj_n">(su nombre)</b>, con Cédula de Identidad N° <b id="dj_c">(su cédula)</b>, declaro bajo fe de juramento que:</p>
+      <ol>
+        <li>Soy el propietario del INMUEBLE descrito en la Cláusula Primera y tengo plena facultad para autorizar su venta.</li>
+        <li>Todos los datos consignados en este contrato son verdaderos y me hago responsable de su exactitud.</li>
+        <li>Leí el contrato completo, lo entiendo y acepto todas sus cláusulas, incluida la comisión del 5.5% y la exclusividad por 6 meses.</li>
+        <li>El trazo realizado en pantalla es mi firma de puño y letra y la reconozco con el mismo valor que una firma manuscrita.</li>
+      </ol>
+      <label class="ck"><input type="checkbox" id="dj_ok"><span>Declaro y acepto lo anterior.</span></label>
+    </div>
+
     <div class="sign">
-      <div>Alexandra Villamayor<br>CENTURY 21 Nova</div>
-      <div>PROPIETARIO</div>
+      <div class="sgn"><div class="pend">Firma pendiente</div><div class="cap">Alexandra Villamayor<br>CENTURY 21 Nova</div></div>
+      <div class="sgn"><canvas id="pad" width="640" height="300" aria-label="Espacio para firmar con el dedo o el mouse"></canvas><button type="button" class="lnk" id="padclear">Borrar firma</button><div class="cap">PROPIETARIO<br>Firme arriba con el dedo o el mouse</div></div>
     </div>
   </article>
 
   <p class="err" id="err" role="alert"></p>
-  <div class="go"><button class="btn primary" type="submit">Revisar contrato</button></div>
+  <div class="go">
+    <button class="btn primary" type="submit" id="b_dig">Firmar y revisar</button>
+    <button class="btn ghost" type="submit" id="b_pap">Prefiero firmar en papel</button>
+  </div>
   </form>
 
   <section class="result" id="result" hidden aria-live="polite">
     <h2>Contrato listo</h2>
     <p>Revise que todos los datos estén correctos. Para completar el trámite, envíe los datos a su asesor y firme el contrato impreso.</p>
     <div class="actions">
-      <a class="btn primary" id="wa" href="#" target="_blank" rel="noopener">Enviar datos por WhatsApp</a>
-      <button class="btn ghost" type="button" id="print">Imprimir / guardar PDF</button>
+      <button class="btn primary" type="button" id="pdf" hidden>Descargar PDF firmado</button>
+      <button class="btn primary" type="button" id="share" hidden>Compartir PDF por WhatsApp</button>
+      <a class="btn ghost" id="wa" href="#" target="_blank" rel="noopener">Enviar datos por WhatsApp</a>
+      <button class="btn ghost" type="button" id="print">Imprimir</button>
       <button class="btn ghost" type="button" id="copy">Copiar contrato</button>
     </div>
     <div class="status" id="status" role="status"></div>
@@ -154,6 +187,7 @@ input.b[aria-invalid="true"] { border-bottom-color: var(--err); background: #fbe
   <p class="foot">Los datos se usan solo para completar su contrato con CENTURY 21 Nova. Esta página no los guarda ni los publica.</p>
 </main>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 (function () {
   var U = ['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiuno','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve'];
@@ -196,20 +230,90 @@ input.b[aria-invalid="true"] { border-bottom-color: var(--err); background: #fbe
   $('s_nombre').addEventListener('input', function () { sTouched = true; });
   $('p_nombre').addEventListener('input', function () { if (!sTouched) $('s_nombre').value = this.value; });
 
-  function contractText() {
+  function djSync() { $('dj_n').textContent = $('p_nombre').value.trim() || '(su nombre)'; $('dj_c').textContent = $('p_ci').value.trim() || '(su cédula)'; }
+  $('p_nombre').addEventListener('input', djSync); $('p_ci').addEventListener('input', djSync);
+
+  // ---- Firma en pantalla ----
+  var pad = $('pad'), g = pad.getContext('2d'), drawing = false, signed = false, last = null;
+  g.lineWidth = 4; g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = '#111';
+  function pt(ev) { var r = pad.getBoundingClientRect(); return { x: (ev.clientX - r.left) * pad.width / r.width, y: (ev.clientY - r.top) * pad.height / r.height }; }
+  pad.addEventListener('pointerdown', function (ev) { drawing = true; last = pt(ev); pad.setPointerCapture(ev.pointerId); g.beginPath(); g.arc(last.x, last.y, 2, 0, 6.3); g.fillStyle = '#111'; g.fill(); signed = true; pad.classList.remove("padbad"); ev.preventDefault(); });
+  pad.addEventListener('pointermove', function (ev) { if (!drawing) return; var p = pt(ev); g.beginPath(); g.moveTo(last.x, last.y); g.lineTo(p.x, p.y); g.stroke(); last = p; ev.preventDefault(); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { pad.addEventListener(n, function () { drawing = false; }); });
+  $('padclear').addEventListener('click', function () { g.clearRect(0, 0, pad.width, pad.height); signed = false; });
+
+  function collect() {
     var clone = $('contract').cloneNode(true);
     Array.prototype.forEach.call(clone.querySelectorAll('input'), function (i) {
+      if (i.type === 'checkbox') { i.replaceWith(document.createTextNode(i.checked ? '[X] ' : '[ ] ')); return; }
       i.replaceWith(document.createTextNode(i.value.trim() || '__________'));
     });
-    var out = [];
-    Array.prototype.forEach.call(clone.querySelectorAll('h2, p, .sig, .sign'), function (el) {
-      var t = el.innerText !== undefined ? el.innerText : el.textContent;
-      out.push(el.textContent.replace(/\s+/g, ' ').trim());
+    var clean = function (el) { return el.textContent.replace(/\s+/g, ' ').trim(); };
+    var items = [];
+    Array.prototype.forEach.call(clone.children, function (el) {
+      if (el.tagName === 'H2') items.push({ k: 'title', t: clean(el) });
+      else if (el.tagName === 'P') items.push({ k: 'p', t: clean(el) });
+      else if (el.classList.contains('sigs')) {
+        Array.prototype.forEach.call(el.querySelectorAll('.sig'), function (sg) {
+          items.push({ k: 'h', t: clean(sg.querySelector('h3')) });
+          Array.prototype.forEach.call(sg.querySelectorAll('.line'), function (ln) { items.push({ k: 'p', t: clean(ln) }); });
+        });
+      } else if (el.classList.contains('dj')) {
+        items.push({ k: 'h', t: 'DECLARACIÓN JURADA' });
+        items.push({ k: 'p', t: clean(el.querySelector('p')) });
+        Array.prototype.forEach.call(el.querySelectorAll('li'), function (li, n) { items.push({ k: 'p', t: (n + 1) + '. ' + clean(li) }); });
+      }
     });
-    return out.join('\n\n');
+    return items;
+  }
+  function contractText() { return collect().map(function (i) { return i.t; }).join('\n\n'); }
+
+  function stamp() {
+    var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; };
+    return z(d.getDate()) + '/' + z(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + z(d.getHours()) + ':' + z(d.getMinutes());
+  }
+  function sha256(str) {
+    if (!(window.crypto && crypto.subtle)) return Promise.resolve('no disponible');
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(function (b) {
+      return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+    });
   }
 
-  var text = '';
+  var text = '', pdfBlob = null, pdfName = 'contrato.pdf';
+  function makePdf() {
+    var items = collect(), body = items.map(function (i) { return i.t; }).join('\n');
+    var when = stamp();
+    return sha256(body + '|' + when).then(function (hash) {
+      var J = window.jspdf.jsPDF, doc = new J({ unit: 'mm', format: 'a4' });
+      var W = 210, M = 20, TW = W - 2 * M, y = M, LH = 5.1;
+      function room(h) { if (y + h > 297 - M) { doc.addPage(); y = M; } }
+      items.forEach(function (it) {
+        if (it.k === 'title') { doc.setFont('times', 'bold'); doc.setFontSize(13); var l = doc.splitTextToSize(it.t, TW); room(l.length * 6 + 4); doc.text(l, W / 2, y, { align: 'center' }); y += l.length * 6 + 4; }
+        else if (it.k === 'h') { doc.setFont('times', 'bold'); doc.setFontSize(11); room(10); y += 2; doc.text(it.t, M, y); y += LH + 1; }
+        else { doc.setFont('times', 'normal'); doc.setFontSize(11); var ls = doc.splitTextToSize(it.t, TW); room(ls.length * LH + 3); doc.text(ls, M, y, { align: 'left' }); y += ls.length * LH + 3; }
+      });
+      room(60); y += 8;
+      doc.setDrawColor(0); doc.setLineWidth(0.3);
+      doc.addImage(pad.toDataURL('image/png'), 'PNG', W - M - 70, y, 70, 70 * pad.height / pad.width);
+      var sy = y + 70 * pad.height / pad.width + 2;
+      doc.line(M, sy, M + 70, sy); doc.line(W - M - 70, sy, W - M, sy);
+      doc.setFontSize(10); doc.setFont('times', 'italic'); doc.text('Firma pendiente', M + 35, sy - 3, { align: 'center' });
+      doc.setFont('times', 'normal');
+      doc.text('Alexandra Villamayor', M + 35, sy + 5, { align: 'center' }); doc.text('CENTURY 21 Nova', M + 35, sy + 9.5, { align: 'center' });
+      doc.text('PROPIETARIO', W - M - 35, sy + 5, { align: 'center' }); doc.text($('s_nombre').value.trim() + ' - C.I. ' + $('p_ci').value.trim(), W - M - 35, sy + 9.5, { align: 'center' });
+      y = sy + 18; room(24);
+      doc.setFontSize(8.5); doc.setTextColor(90);
+      var f = doc.splitTextToSize('Firmado digitalmente por el propietario ' + $('s_nombre').value.trim() + ' (C.I. ' + $('p_ci').value.trim() + ') el ' + when + ', mediante trazo en pantalla y declaración jurada aceptada. Huella SHA-256 del contenido: ' + hash, TW);
+      doc.text(f, M, y);
+      pdfName = 'contrato-' + $('s_nombre').value.trim().replace(/[^A-Za-z0-9]+/g, '-').toLowerCase() + '.pdf';
+      pdfBlob = doc.output('blob');
+      return pdfBlob;
+    });
+  }
+
+  var mode = 'dig';
+  $('b_dig').addEventListener('click', function () { mode = 'dig'; });
+  $('b_pap').addEventListener('click', function () { mode = 'pap'; });
   $('f').addEventListener('submit', function (e) {
     e.preventDefault();
     var missing = null;
@@ -218,10 +322,14 @@ input.b[aria-invalid="true"] { border-bottom-color: var(--err); background: #fbe
       i.setAttribute('aria-invalid', bad ? 'true' : 'false');
       if (bad && !missing) missing = i;
     });
+    var msg = missing ? 'Faltan campos por completar. Los marcamos en rojo.' : '';
+    if (!missing && mode === 'dig') {
+      if (!$('dj_ok').checked) { $('dj').classList.add('bad'); missing = $('dj_ok'); msg = 'Marque la declaración jurada para firmar.'; } else { $('dj').classList.remove('bad'); }
+      if (!missing && !signed) { pad.classList.add("padbad"); missing = pad; msg = 'Falta su firma. Dibújela en el recuadro.'; }
+    }
     if (missing) {
-      $('err').textContent = 'Faltan campos por completar. Los marcamos en rojo.';
-      $('result').hidden = true;
-      missing.scrollIntoView({ behavior: 'smooth', block: 'center' }); missing.focus();
+      $('err').textContent = msg; $('result').hidden = true;
+      missing.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (missing.focus) missing.focus();
       return;
     }
     $('err').textContent = '';
@@ -229,25 +337,39 @@ input.b[aria-invalid="true"] { border-bottom-color: var(--err); background: #fbe
     var precio = parseInt(v('precio').replace(/\D/g, ''), 10) || 0;
     var resumen = [
       'DATOS PARA EL CONTRATO (Century 21 Nova)', '',
-      'Propietario: ' + v('p_nombre'),
-      'C.I. N°: ' + v('p_ci'),
-      'Domicilio: ' + v('p_dom'),
-      'Celular: ' + v('p_cel'),
-      'Mail: ' + v('s_mail'), '',
-      'Inmueble situado en: ' + v('i_dir'),
-      'Ciudad: ' + v('i_ciudad'),
-      'Calle / barrio: ' + v('i_calle'),
-      'Finca o matrícula: ' + v('i_finca'),
-      'Padrón: ' + v('i_padron'),
+      'Propietario: ' + v('p_nombre'), 'C.I. N°: ' + v('p_ci'), 'Domicilio: ' + v('p_dom'), 'Celular: ' + v('p_cel'), 'Mail: ' + v('s_mail'), '',
+      'Inmueble situado en: ' + v('i_dir'), 'Ciudad: ' + v('i_ciudad'), 'Calle / barrio: ' + v('i_calle'),
+      'Finca o matrícula: ' + v('i_finca'), 'Padrón: ' + v('i_padron'),
       'Precio: ' + (precio ? fmt(precio) : v('precio')) + ' USD (' + v('letras') + ')'
     ].join('\n');
+    if (mode === 'dig') resumen += '\n\nFirmé digitalmente el contrato. Te envío el PDF adjunto.';
     text = contractText();
     $('wa').href = 'https://wa.me/595971853591?text=' + encodeURIComponent(resumen);
+    $('pdf').hidden = $('share').hidden = (mode !== 'dig');
     $('status').textContent = '';
     $('result').hidden = false;
+    pdfBlob = null;
+    if (mode === 'dig') {
+      $('status').textContent = 'Generando PDF firmado…';
+      try { makePdf().then(function () { $('status').textContent = 'PDF listo. Descárguelo o compártalo con su asesor.'; }, function () { $('status').textContent = 'No se pudo generar el PDF. Use Imprimir.'; }); }
+      catch (er) { $('status').textContent = 'No se pudo generar el PDF. Use Imprimir.'; }
+    }
     $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
+  $('pdf').addEventListener('click', function () {
+    if (!pdfBlob) { $('status').textContent = 'El PDF todavía se está generando.'; return; }
+    var a = document.createElement('a'); a.href = URL.createObjectURL(pdfBlob); a.download = pdfName; document.body.appendChild(a); a.click(); a.remove();
+  });
+  $('share').addEventListener('click', function () {
+    if (!pdfBlob) { $('status').textContent = 'El PDF todavía se está generando.'; return; }
+    var file = new File([pdfBlob], pdfName, { type: 'application/pdf' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: 'Contrato firmado', text: 'Contrato firmado - CENTURY 21 Nova' }).catch(function () {});
+    } else {
+      $('status').textContent = 'Su navegador no permite compartir archivos. Descargue el PDF y adjúntelo en WhatsApp.';
+    }
+  });
   $('print').addEventListener('click', function () { try { window.print(); } catch (e) { $('status').textContent = 'No se pudo abrir la impresión en este navegador.'; } });
   $('copy').addEventListener('click', function () {
     var done = function () { $('status').textContent = 'Contrato copiado.'; };
