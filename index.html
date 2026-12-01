@@ -148,7 +148,7 @@ input.b[aria-invalid="true"] { border-bottom-color: var(--err); background: #fbe
 
     <div class="dj" id="dj">
       <h3>Declaración jurada</h3>
-      <p style="margin:0 0 8px">Yo, <b id="dj_n">(su nombre)</b>, con Cédula de Identidad N° <b id="dj_c">(su cédula)</b>, declaro bajo fe de juramento que:</p>
+      <p style="margin:0 0 8px">Yo, <input class="b w16" id="dj_n" aria-label="Su nombre completo" placeholder="su nombre y apellido" autocomplete="name" data-req>, con Cédula de Identidad N° <input class="b w8" id="dj_c" aria-label="Su cédula" placeholder="su cédula" inputmode="numeric" data-req>, declaro bajo fe de juramento que:</p>
       <ol>
         <li>Soy el propietario del INMUEBLE descrito en la Cláusula Primera y tengo plena facultad para autorizar su venta.</li>
         <li>Todos los datos consignados en este contrato son verdaderos y me hago responsable de su exactitud.</li>
@@ -230,8 +230,13 @@ input.b[aria-invalid="true"] { border-bottom-color: var(--err); background: #fbe
   $('s_nombre').addEventListener('input', function () { sTouched = true; });
   $('p_nombre').addEventListener('input', function () { if (!sTouched) $('s_nombre').value = this.value; });
 
-  function djSync() { $('dj_n').textContent = $('p_nombre').value.trim() || '(su nombre)'; $('dj_c').textContent = $('p_ci').value.trim() || '(su cédula)'; }
-  $('p_nombre').addEventListener('input', djSync); $('p_ci').addEventListener('input', djSync);
+  // Nombre y cédula: se escriben en cualquiera de los dos lugares y se copian al otro
+  function link(a, b) {
+    $(a).addEventListener('input', function () { $(b).value = this.value; });
+    $(b).addEventListener('input', function () { $(a).value = this.value; });
+  }
+  link('p_nombre', 'dj_n'); link('p_ci', 'dj_c');
+  $('dj_n').addEventListener('input', function () { if (!sTouched) $('s_nombre').value = this.value; });
 
   // ---- Firma en pantalla ----
   var pad = $('pad'), g = pad.getContext('2d'), drawing = false, signed = false, last = null;
