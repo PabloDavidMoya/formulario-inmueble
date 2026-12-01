@@ -3,141 +3,155 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Datos del Inmueble | Century 21 Nova</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<title>Contrato de Intermediación | Century 21 Nova</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap">
 <style>
 :root {
-  --ink: #111111;
-  --paper: #fbfaf7;
-  --gold: #beaf87;
-  --gold-deep: #6f5a1c;
-  --rule: #111111;
-  --soft: #5b5850;
-  --err: #b3261e;
-  --ok: #1d6b34;
+  --ink: #111; --paper: #fbfaf7; --gold: #beaf87; --gold-deep: #6f5a1c; --soft: #5b5850; --err: #b3261e; --ok: #1d6b34;
   --cond: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
   --body: "Barlow", Arial, Helvetica, sans-serif;
+  --legal: Georgia, "Times New Roman", serif;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
 html { background: var(--ink); }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.45; }
 .top { background: var(--ink); color: var(--gold); padding: 18px max(16px, env(safe-area-inset-left, 0px)) 16px; }
-.top div { max-width: 680px; margin: 0 auto; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.top div { max-width: 760px; margin: 0 auto; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .top b { font-family: var(--cond); font-weight: 700; font-size: 30px; letter-spacing: .06em; text-transform: uppercase; line-height: 1; }
 .top span { font-family: var(--cond); font-weight: 500; font-size: 20px; letter-spacing: .3em; text-transform: uppercase; color: #fff; }
-.wrap { max-width: 680px; margin: 0 auto; padding-block: 36px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-h1 { font-family: var(--cond); font-weight: 700; text-transform: uppercase; font-size: clamp(38px, 9vw, 56px); line-height: .98; letter-spacing: .01em; margin: 0 0 16px; text-wrap: balance; }
-.lead { color: var(--soft); margin: 0 0 34px; max-width: 54ch; }
-form { display: grid; gap: 30px; }
-fieldset { border: 2px solid var(--rule); margin: 0; padding: 22px 20px 20px; display: grid; gap: 18px; min-width: 0; position: relative; }
-legend { font-family: var(--cond); font-weight: 700; font-size: 18px; letter-spacing: .14em; text-transform: uppercase; background: var(--ink); color: var(--gold); padding: 3px 12px; margin-left: -6px; }
-.row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.field { display: grid; gap: 4px; min-width: 0; align-content: start; }
-label { font-family: var(--cond); font-weight: 600; font-size: 17px; letter-spacing: .08em; text-transform: uppercase; }
-.hint { color: var(--soft); font-size: 14px; margin: 0; }
-label .hint { text-transform: none; letter-spacing: 0; font-family: var(--body); font-weight: 400; }
-input { font: inherit; font-size: 18px; color: var(--ink); background: transparent; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; padding: 8px 2px 6px; width: 100%; min-width: 0; }
-input::placeholder { color: #9b978c; }
-input:focus { outline: 0; background: #f1ecdd; border-bottom-color: var(--gold-deep); box-shadow: 0 3px 0 var(--gold); }
-input[aria-invalid="true"] { border-bottom-color: var(--err); }
-.err { color: var(--err); font-size: 14px; font-weight: 600; margin: 0; }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 32px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.intro { border-left: 8px solid var(--gold); padding: 4px 0 4px 16px; margin: 0 0 28px; }
+.intro h1 { font-family: var(--cond); font-weight: 700; text-transform: uppercase; font-size: clamp(30px, 7vw, 44px); line-height: 1; margin: 0 0 10px; }
+.intro p { margin: 0; color: var(--soft); max-width: 60ch; }
+.intro mark { background: #f1ecdd; color: var(--ink); padding: 0 4px; }
+.contract { background: #fff; border: 2px solid var(--ink); padding: clamp(18px, 5vw, 44px); font-family: var(--legal); font-size: 16px; line-height: 1.7; text-align: justify; hyphens: auto; }
+.contract h2 { font-family: var(--cond); font-weight: 700; font-size: clamp(20px, 4.6vw, 26px); letter-spacing: .04em; text-align: center; text-transform: uppercase; margin: 0 0 24px; line-height: 1.15; text-wrap: balance; }
+.contract p { margin: 0 0 14px; }
+.contract p.ind { padding-left: 1.2em; }
+input.b { font: inherit; font-family: var(--body); font-weight: 500; font-size: 15.5px; color: var(--gold-deep); background: #f6f1e2; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; padding: 1px 4px; min-width: 0; max-width: 100%; text-align: left; vertical-align: baseline; }
+input.b::placeholder { color: #a79f86; font-weight: 400; }
+input.b:focus { outline: 0; background: #ebe2c2; box-shadow: 0 3px 0 var(--gold); }
+input.b[aria-invalid="true"] { border-bottom-color: var(--err); background: #fbe9e7; }
+.w4 { width: 4.5em; } .w8 { width: 9em; } .w12 { width: 13em; } .w16 { width: 17em; } .w24 { width: 25em; } .wfull { width: 100%; }
+.sigs { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 8px; }
+.sig { text-align: left; }
+.sig h3 { font-family: var(--cond); font-size: 17px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 6px; }
+.sig .line { display: block; margin: 8px 0 3px; }
+.sig .lbl { font-family: var(--cond); font-weight: 600; letter-spacing: .1em; font-size: 14px; text-transform: uppercase; color: var(--soft); }
+.sign { margin-top: 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 36px; text-align: center; font-size: 15px; }
+.sign div { border-top: 2px solid var(--ink); padding-top: 6px; line-height: 1.3; }
+.err { color: var(--err); font-weight: 600; font-family: var(--body); font-size: 15px; margin: 12px 0 0; }
 .err:empty { display: none; }
-.btn { font-family: var(--cond); font-weight: 700; font-size: 22px; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; border-radius: 0; padding: 14px 22px; border: 2px solid var(--ink); text-decoration: none; text-align: center; display: inline-block; line-height: 1.1; }
+.btn { font-family: var(--cond); font-weight: 700; font-size: 22px; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; border-radius: 0; padding: 14px 22px; border: 2px solid var(--ink); text-decoration: none; text-align: center; display: inline-block; line-height: 1.1; background: transparent; color: var(--ink); }
 .btn.primary { background: var(--ink); color: var(--gold); }
 .btn.primary:hover { background: var(--gold); color: var(--ink); }
-.btn.ghost { background: transparent; color: var(--ink); }
 .btn.ghost:hover { background: var(--ink); color: #fff; }
 .btn:focus-visible { outline: 3px solid var(--gold-deep); outline-offset: 3px; }
-.result { margin-top: 36px; border: 2px solid var(--ink); border-top-width: 10px; padding: 22px 20px; display: grid; gap: 16px; background: #fff; }
+.go { margin-top: 26px; }
+.result { margin-top: 32px; border: 2px solid var(--ink); border-top-width: 10px; padding: 22px 20px; display: grid; gap: 16px; background: #fff; }
 .result h2 { font-family: var(--cond); font-weight: 700; text-transform: uppercase; font-size: 30px; margin: 0; line-height: 1; }
-.result pre { margin: 0; white-space: pre-wrap; word-break: break-word; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 14.5px; line-height: 1.55; background: #f1ecdd; padding: 14px; border-left: 6px solid var(--gold); }
+.result p { margin: 0; color: var(--soft); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.actions .btn { flex: 1 1 210px; }
-.status { color: var(--ok); font-weight: 600; font-size: 15px; min-height: 1.4em; margin: 0; }
-.foot { color: var(--soft); font-size: 14px; margin-top: 34px; padding-top: 14px; border-top: 1px solid var(--ink); }
+.actions .btn { flex: 1 1 200px; }
+.status { color: var(--ok); font-weight: 600; font-size: 15px; min-height: 1.4em; }
+.foot { color: var(--soft); font-size: 14px; margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--ink); }
 [hidden] { display: none !important; }
-@media (max-width: 520px) { .row { grid-template-columns: 1fr; } fieldset { padding: 22px 16px 18px; } }
+@media (max-width: 560px) { .sigs, .sign { grid-template-columns: 1fr; } .contract { text-align: left; } .w24, .w16 { width: 100%; } }
+@media print {
+  html, body { background: #fff; }
+  .top, .intro, .go, .result, .foot, .err { display: none !important; }
+  .wrap { padding: 0; max-width: none; }
+  .contract { border: 0; padding: 0; font-size: 11.5pt; line-height: 1.5; }
+  input.b { background: transparent; color: #000; border-bottom: 1px solid #000; font-size: 11.5pt; }
+}
 </style>
 </head>
 <body>
 <header class="top"><div><b>Century 21</b><span>Nova</span></div></header>
+
 <main class="wrap">
-  <h1>Datos del inmueble</h1>
-  <p class="lead">Complete los datos de la propiedad que se incluirán en el Contrato y Autorización para Intermediar Venta de Inmueble. Puede copiarlos de su título de propiedad o del impuesto inmobiliario.</p>
+  <section class="intro">
+    <h1>Complete su contrato</h1>
+    <p>Este es el contrato completo. Complete los <mark>campos marcados</mark> con sus datos y los del inmueble, y presione <b>Revisar contrato</b> al final.</p>
+  </section>
 
-  <form id="f" novalidate>
-    <fieldset>
-      <legend>Ubicación</legend>
-      <div class="field">
-        <label for="direccion">Dirección del inmueble</label>
-        <input id="direccion" name="direccion" autocomplete="street-address" placeholder="Ej.: Avenida Mariscal López esquina Tte. Fariña" required>
-        <p class="hint">Calle principal y esquina o transversal.</p>
-        <p class="err" id="e-direccion"></p>
-      </div>
-      <div class="row">
-        <div class="field">
-          <label for="ciudad">Ciudad</label>
-          <input id="ciudad" name="ciudad" autocomplete="address-level2" placeholder="Ej.: Asunción" required>
-          <p class="err" id="e-ciudad"></p>
-        </div>
-        <div class="field">
-          <label for="calle">Sobre la calle / barrio</label>
-          <input id="calle" name="calle" placeholder="Ej.: Barrio Recoleta">
-        </div>
-      </div>
-    </fieldset>
+  <form id="f" novalidate autocomplete="on">
+  <article class="contract" id="contract">
+    <h2>Contrato y autorización para intermediar venta de inmueble</h2>
 
-    <fieldset>
-      <legend>Documentos del inmueble</legend>
-      <div class="row">
-        <div class="field">
-          <label for="finca">Finca o matrícula</label>
-          <input id="finca" name="finca" inputmode="text" placeholder="Ej.: 4219">
-          <p class="err" id="e-finca"></p>
-        </div>
-        <div class="field">
-          <label for="padron">Cuenta corriente catastral o padrón</label>
-          <input id="padron" name="padron" inputmode="text" placeholder="Ej.: 27-3998-13">
-        </div>
-      </div>
-      <p class="hint">Complete al menos uno de los dos.</p>
-      <div class="field">
-        <label for="superficie">Superficie (m²) <span class="hint">· opcional</span></label>
-        <input id="superficie" name="superficie" inputmode="decimal" placeholder="Ej.: 5356">
-      </div>
-    </fieldset>
+    <p>En la ciudad de Asunción, a los días <input class="b w4" id="d_dia" aria-label="Día" inputmode="numeric" data-req> del mes de <input class="b w8" id="d_mes" aria-label="Mes" data-req> del año <input class="b w4" id="d_anio" aria-label="Año" inputmode="numeric" data-req>, se celebra el presente contrato de corretaje y autorización para venta de Inmueble, entre los siguientes:</p>
 
-    <fieldset>
-      <legend>Precio de venta</legend>
-      <div class="field">
-        <label for="precio">Precio en dólares americanos (USD)</label>
-        <input id="precio" name="precio" inputmode="numeric" placeholder="Ej.: 820000" required>
-        <p class="err" id="e-precio"></p>
-      </div>
-      <div class="field">
-        <label for="letras">Precio en letras</label>
-        <input id="letras" name="letras" placeholder="Se completa solo al escribir el precio">
-        <p class="hint">Puede corregirlo si hace falta.</p>
-      </div>
-    </fieldset>
+    <p class="ind">a) CONVIERTE E.A.S. con RUC N° 80159461-8 representada en este acto por Alexandra Villamayor en su carácter de Gerente General, con numero de celular (0986)- 259- 337, domiciliado en la calle Avenida Teniente Malutini esquina Doctor Eusebio Lillo “CENTURY 21 Nova”</p>
 
-    <button class="btn primary" type="submit">Generar mis datos</button>
+    <p class="ind">b) El Sr./a <input class="b w16" id="p_nombre" aria-label="Nombre completo del propietario" placeholder="nombre y apellido" autocomplete="name" data-req>, con Cédula de Identidad N° <input class="b w8" id="p_ci" aria-label="Cédula de identidad" placeholder="cédula" inputmode="numeric" data-req> domiciliado en la calle <input class="b w16" id="p_dom" aria-label="Domicilio" placeholder="su domicilio" autocomplete="street-address" data-req>, con numero de celular <input class="b w12" id="p_cel" aria-label="Celular" placeholder="0981 000 000" inputmode="tel" autocomplete="tel" data-req>, denominado en adelante como la “PROPIETARIO”.</p>
+
+    <p>CENTURY 21 Nova y el PROPIETARIO son personas hábiles para contratar, y convienen en celebrar el presente contrato privado de corretaje inmobiliario, con exclusividad para la intermediación y venta del Inmueble que se regirá por las siguientes cláusulas:</p>
+
+    <p><b>PRIMERA:</b> El PROPIETARIO, por este acto autoriza en forma suficiente a CENTURY 21 nova para proceder a la intermediación para la venta del inmueble situado en <input class="b w24" id="i_dir" aria-label="Dirección del inmueble" placeholder="calle principal y esquina" data-req>, ciudad de <input class="b w12" id="i_ciudad" aria-label="Ciudad" placeholder="ciudad" data-req>, sobre la calle <input class="b w16" id="i_calle" aria-label="Calle o barrio" placeholder="calle o barrio" data-req>, identificado con Finca o Matrícula <input class="b w8" id="i_finca" aria-label="Finca o matrícula" placeholder="N° de finca" data-req>, con Cuenta Corriente Catastral o Padrón N° <input class="b w12" id="i_padron" aria-label="Padrón" placeholder="N° de padrón" data-req>, en adelante indistintamente como el “INMUEBLE”.</p>
+
+    <p><b>SEGUNDA:</b> El precio de venta fijado por el PROPIETARIO para los INMUEBLES es de <input class="b w12" id="precio" aria-label="Precio en números" placeholder="ej. 820.000" inputmode="numeric" data-req> USD. (Dólares americanos <input class="b w24" id="letras" aria-label="Precio en letras" placeholder="se completa solo" data-req>). De concretarse la venta debido a la intermediación de CENTURY 21 nova deberá deducirse del precio de venta final una comisión del 5.5%. IVA incluido para CENTURY 21 nova en concepto de remuneración, debiendo ser pagado la totalidad a la suscripción del contrato de compra venta y seña de trato. EL PROPIETARIO no abonará comisión o remuneración alguna ni reconocerá gasto alguno en que haya incurrido CENTURY 21 nova, en cualquier concepto si no se produjese la venta en el plazo estipulado en este contrato.</p>
+
+    <p>Independientemente a lo establecido anteriormente, si el PROPIETARIO acordarán la venta con uno de los prospectos presentados por CENTURY 21 Nova durante la duración o vigencia de este contrato, dentro de los 2 meses posteriores a la finalización del mismo, estará obligado a abonar la comisión establecida anteriormente.</p>
+
+    <p>El citado inmueble en caso de que sea negociado y vendido bajo la modalidad de permuta, implica igualmente la comisión pactada que podrá ser fijada sobre el valor real del inmueble de los PROPIETARIOS. En caso de que el PROPIETARIO opta por asociarse con el cliente propuesto por CENTURY 21 Nova para la compra de su propiedad, con el fin de realizar un desarrollo inmobiliario, ello implica igualmente una comisión a favor de CENTURY 21 Nova como si esta hubiera vendido el inmueble aplicándose la tasación real del inmueble del propietario.</p>
+
+    <p><b>TERCERA:</b> CENTURY 21 Nova asigna como asesor inmobiliario encargado de la comercialización del inmueble a <input class="b w16" id="a_nombre" aria-label="Nombre del asesor" value="Pablo David Moya" data-req> cédula de identidad N° <input class="b w8" id="a_ci" aria-label="Cédula del asesor" value="27552516" data-req> en adelante el ASESOR, y se reserva el Derecho de reasignar el mismo a otro asesor en caso de requerimiento por parte del PROPIETARIO o casos de fuerza mayor comunicando cada cambio siempre por escrito de conformidad a las disposiciones del presente contrato.</p>
+
+    <p><b>CUARTA:</b> CENTURY 21 Nova asegura contar con la franquicia vigente de “CENTURY 21 Paraguay”, de una empresa internacional especializada en bienes raíces, en todo el territorio de la República del Paraguay. Las acciones que CENTURY 21 Nova realizará en su intermediación para la promoción del inmueble a la venta, el informe mensual del estado de la gestión, verificación y certificación de los datos del potencial comprador (incluidos antecedentes comerciales de Informconf), la tramitación y seguimiento hasta la formalización de la escritura pública de compraventa, se harán por medio del ASESOR.</p>
+
+    <p><b>QUINTA:</b> El PROPIETARIO autoriza exclusivamente a CENTURY 21 Nova y al Asesor designado a promocionar el INMUEBLE en los distintos sitios de internet, diarios, redes sociales, con fotos que serán captadas del INMUEBLE, cartelería y cualquier otro medio que CENTURY 21 Nova considere adecuado. El PROPIETARIO declara conocer y aceptar que CENTURY 21 Nova, y a quien este encomiende, es el único autorizado para promocionar el inmueble, absteniéndose incluso al propietario de promocionar el inmueble en los medios citados en esta cláusula.</p>
+
+    <p><b>SEXTA:</b> Este contrato tendrá una vigencia de 6 (SEIS) meses contados desde la fecha de suscripción. El contrato podrá ser prorrogado de común acuerdo por un plazo igual o inferior. Dicha prórroga deberá ser comunicada por EL PROPIETARIO a través de un correo electrónico en las direcciones establecidas en la cláusula octava.</p>
+
+    <p>Durante la vigencia del presente contrato, EL PROPIETARIO autoriza a CENTURY 21 Nova a promover CON CARÁCTER DE EXCLUSIVIDAD, la compraventa del inmueble descrito en la Cláusula Primera del presente contrato.</p>
+
+    <p>El PROPIETARIO podrá realizar la venta del INMUEBLE directamente. Si este supuesto cliente se presentará durante la vigencia del carácter exclusivo del presente contrato, EL PROPIETARIO reconocerá a favor de CENTURY 21 NOVA el pago de 100% (cien por ciento) de comisión del valor total de venta.</p>
+
+    <p><b>SÉPTIMA:</b> EL PROPIETARIO manifiesta expresamente ser el Propietario del INMUEBLE, y entrega en este acto a CENTURY 21 Nova copia de los siguientes documentos: a) Título de Propiedad; b) Impuesto Inmobiliario de la Municipalidad; c) Documentos de Identidad del Propietario.</p>
+
+    <p><b>OCTAVA:</b> Los domicilios mencionados al comienzo de este escrito serán considerados como especiales, y todas las comunicaciones relevantes deberán ser realizadas por escrito en los mismos. CENTURY 21 Nova y el PROPIETARIO acuerdan someterse a la jurisdicción de los Tribunales ordinarios de Asunción.</p>
+
+    <p>Además de los domicilios establecidos en el encabezado las partes podrán realizar comunicaciones vía electrónica a las direcciones denunciadas más abajo, siendo estas válidas y plenas.</p>
+
+    <div class="sigs">
+      <div class="sig">
+        <h3>CENTURY 21 Nova</h3>
+        <span class="line"><span class="lbl">Nombre:</span><br><input class="b wfull" id="c_nombre" aria-label="Nombre por Century 21 Nova" value="Pablo David Moya" data-req></span>
+        <span class="line"><span class="lbl">Cargo:</span><br><input class="b wfull" id="c_cargo" aria-label="Cargo" value="Asesor" data-req></span>
+        <span class="line"><span class="lbl">Mail:</span><br><input class="b wfull" id="c_mail" aria-label="Mail de Century 21 Nova" value="pablodavid2007@gmail.com" inputmode="email" data-req></span>
+      </div>
+      <div class="sig">
+        <h3>Propietario</h3>
+        <span class="line"><span class="lbl">Nombre:</span><br><input class="b wfull" id="s_nombre" aria-label="Nombre del propietario para la firma" placeholder="nombre y apellido" data-req></span>
+        <span class="line"><span class="lbl">Mail:</span><br><input class="b wfull" id="s_mail" aria-label="Mail del propietario" placeholder="su correo electrónico" inputmode="email" autocomplete="email" data-req></span>
+      </div>
+    </div>
+
+    <p style="margin-top:26px">Bajo tales condiciones se realiza el presente contrato privado en que las partes en prueba de su conformidad y aceptación, firman a puño y letra como acostumbran hacerlo en el lugar y fecha detallados:</p>
+
+    <div class="sign">
+      <div>Alexandra Villamayor<br>CENTURY 21 Nova</div>
+      <div>PROPIETARIO</div>
+    </div>
+  </article>
+
+  <p class="err" id="err" role="alert"></p>
+  <div class="go"><button class="btn primary" type="submit">Revisar contrato</button></div>
   </form>
 
   <section class="result" id="result" hidden aria-live="polite">
-    <h2>Revise y envíe</h2>
-    <p class="hint" style="margin:0">Controle que todo esté correcto. Luego envíe este texto a su asesor, Pablo Moya, por WhatsApp.</p>
-    <pre id="out"></pre>
+    <h2>Contrato listo</h2>
+    <p>Revise que todos los datos estén correctos. Para completar el trámite, envíe los datos a su asesor y firme el contrato impreso.</p>
     <div class="actions">
-      <button class="btn primary" type="button" id="copy">Copiar texto</button>
-      <a class="btn ghost" id="wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      <a class="btn primary" id="wa" href="#" target="_blank" rel="noopener">Enviar datos por WhatsApp</a>
+      <button class="btn ghost" type="button" id="print">Imprimir / guardar PDF</button>
+      <button class="btn ghost" type="button" id="copy">Copiar contrato</button>
     </div>
-    <p class="status" id="status" role="status"></p>
+    <div class="status" id="status" role="status"></div>
   </section>
 
-  <p class="foot">Estos datos se usan solo para completar su contrato con CENTURY 21 Nova. No se publican.</p>
+  <p class="foot">Los datos se usan solo para completar su contrato con CENTURY 21 Nova. Esta página no los guarda ni los publica.</p>
 </main>
 
 <script>
@@ -145,15 +159,13 @@ input[aria-invalid="true"] { border-bottom-color: var(--err); }
   var U = ['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiuno','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve'];
   var T = ['','','','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa'];
   var C = ['','ciento','doscientos','trescientos','cuatrocientos','quinientos','seiscientos','setecientos','ochocientos','novecientos'];
+  var MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','setiembre','octubre','noviembre','diciembre'];
   function apocope(s) { return s.replace(/veintiuno$/, 'veintiún').replace(/uno$/, 'un'); }
   function b1000(n) {
     if (n === 100) return 'cien';
     var s = [], c = Math.floor(n / 100), r = n % 100;
     if (c) s.push(C[c]);
-    if (r) {
-      if (r < 30) s.push(U[r]);
-      else { var t = Math.floor(r / 10), u = r % 10; s.push(u ? T[t] + ' y ' + U[u] : T[t]); }
-    }
+    if (r) { if (r < 30) s.push(U[r]); else { var t = Math.floor(r / 10), u = r % 10; s.push(u ? T[t] + ' y ' + U[u] : T[t]); } }
     return s.join(' ');
   }
   function words(n) {
@@ -166,66 +178,83 @@ input[aria-invalid="true"] { border-bottom-color: var(--err); }
   }
   function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
   function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
-
   var $ = function (id) { return document.getElementById(id); };
-  var letrasTouched = false;
 
+  // Fecha de hoy (editable)
+  var hoy = new Date();
+  $('d_dia').value = hoy.getDate(); $('d_mes').value = MESES[hoy.getMonth()]; $('d_anio').value = hoy.getFullYear();
+
+  // Precio en letras automático
+  var letrasTouched = false;
   $('letras').addEventListener('input', function () { letrasTouched = true; });
   $('precio').addEventListener('input', function () {
     var n = parseInt(this.value.replace(/\D/g, ''), 10) || 0;
     if (!letrasTouched || !$('letras').value) { $('letras').value = cap(words(n)); letrasTouched = false; }
   });
+  // Nombre del propietario copiado al bloque de firma
+  var sTouched = false;
+  $('s_nombre').addEventListener('input', function () { sTouched = true; });
+  $('p_nombre').addEventListener('input', function () { if (!sTouched) $('s_nombre').value = this.value; });
 
-  function setErr(id, field, msg) {
-    $('e-' + id).textContent = msg || '';
-    $(field || id).setAttribute('aria-invalid', msg ? 'true' : 'false');
+  function contractText() {
+    var clone = $('contract').cloneNode(true);
+    Array.prototype.forEach.call(clone.querySelectorAll('input'), function (i) {
+      i.replaceWith(document.createTextNode(i.value.trim() || '__________'));
+    });
+    var out = [];
+    Array.prototype.forEach.call(clone.querySelectorAll('h2, p, .sig, .sign'), function (el) {
+      var t = el.innerText !== undefined ? el.innerText : el.textContent;
+      out.push(el.textContent.replace(/\s+/g, ' ').trim());
+    });
+    return out.join('\n\n');
   }
 
   var text = '';
   $('f').addEventListener('submit', function (e) {
     e.preventDefault();
+    var missing = null;
+    Array.prototype.forEach.call(document.querySelectorAll('input[data-req]'), function (i) {
+      var bad = !i.value.trim();
+      i.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      if (bad && !missing) missing = i;
+    });
+    if (missing) {
+      $('err').textContent = 'Faltan campos por completar. Los marcamos en rojo.';
+      $('result').hidden = true;
+      missing.scrollIntoView({ behavior: 'smooth', block: 'center' }); missing.focus();
+      return;
+    }
+    $('err').textContent = '';
     var v = function (id) { return $(id).value.trim(); };
     var precio = parseInt(v('precio').replace(/\D/g, ''), 10) || 0;
-    var ok = true;
-    setErr('direccion', 'direccion', v('direccion') ? '' : 'Escriba la dirección del inmueble.'); ok = ok && !!v('direccion');
-    setErr('ciudad', 'ciudad', v('ciudad') ? '' : 'Escriba la ciudad.'); ok = ok && !!v('ciudad');
-    var docOk = !!(v('finca') || v('padron'));
-    setErr('finca', 'finca', docOk ? '' : 'Complete finca/matrícula o padrón.'); ok = ok && docOk;
-    setErr('precio', 'precio', precio ? '' : 'Escriba el precio en números.'); ok = ok && !!precio;
-    if (!ok) { var bad = document.querySelector('[aria-invalid="true"]'); if (bad) bad.focus(); return; }
-
-    var letras = v('letras') || cap(words(precio));
-    var lines = [
-      'DATOS DEL INMUEBLE (Contrato de intermediación CENTURY 21 Nova)',
-      '',
-      'Situado en: ' + v('direccion'),
-      'Ciudad de: ' + v('ciudad'),
-      'Sobre la calle / barrio: ' + (v('calle') || '-'),
-      'Finca o matrícula: ' + (v('finca') || '-'),
-      'Cuenta corriente catastral o padrón: ' + (v('padron') || '-')
-    ];
-    if (v('superficie')) lines.push('Superficie: ' + v('superficie') + ' m²');
-    lines.push('Precio de venta: ' + fmt(precio) + ' USD (Dólares americanos ' + letras + ')');
-    text = lines.join('\n');
-
-    $('out').textContent = text;
-    $('wa').href = 'https://wa.me/595971853591?text=' + encodeURIComponent(text);
+    var resumen = [
+      'DATOS PARA EL CONTRATO (Century 21 Nova)', '',
+      'Propietario: ' + v('p_nombre'),
+      'C.I. N°: ' + v('p_ci'),
+      'Domicilio: ' + v('p_dom'),
+      'Celular: ' + v('p_cel'),
+      'Mail: ' + v('s_mail'), '',
+      'Inmueble situado en: ' + v('i_dir'),
+      'Ciudad: ' + v('i_ciudad'),
+      'Calle / barrio: ' + v('i_calle'),
+      'Finca o matrícula: ' + v('i_finca'),
+      'Padrón: ' + v('i_padron'),
+      'Precio: ' + (precio ? fmt(precio) : v('precio')) + ' USD (' + v('letras') + ')'
+    ].join('\n');
+    text = contractText();
+    $('wa').href = 'https://wa.me/595971853591?text=' + encodeURIComponent(resumen);
     $('status').textContent = '';
     $('result').hidden = false;
     $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
+  $('print').addEventListener('click', function () { try { window.print(); } catch (e) { $('status').textContent = 'No se pudo abrir la impresión en este navegador.'; } });
   $('copy').addEventListener('click', function () {
-    var done = function () { $('status').textContent = 'Texto copiado. Péguelo en el chat con su asesor.'; };
-    var fallback = function () {
-      var r = document.createRange(); r.selectNodeContents($('out'));
-      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-      $('status').textContent = 'Texto seleccionado. Cópielo con Ctrl+C o mantenga presionado.';
-    };
-    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (err) { fallback(); }
+    var done = function () { $('status').textContent = 'Contrato copiado.'; };
+    var fail = function () { $('status').textContent = 'No se pudo copiar. Use Imprimir / guardar PDF.'; };
+    try { navigator.clipboard.writeText(text).then(done, fail); } catch (e) { fail(); }
   });
 })();
 </script>
-
 </body>
 </html>
